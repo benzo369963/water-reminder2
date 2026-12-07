@@ -1,0 +1,10 @@
+<resources>
+    <color name="ic_launcher_background">#40A8F2</color>
+    <color name="brand_blue">#40A8F2</color>
+    <color name="brand_teal">#48D8B0</color>
+    <color name="text_primary">#1A2E3B</color>
+    <color name="text_secondary">#6B8494</color>
+    <color name="divider_soft">#E2EEF4</color>
+    <color name="badge_green_text">#1D8A68</color>
+    <color name="badge_gray_text">#6B8494</color>
+</resources>
