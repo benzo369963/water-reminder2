@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -39,3 +42,13 @@ jobs:
         with:
           name: drinkwater
           path: drinkwater.apk
+
+      - name: Publish APK to Latest Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest drinkwater.apk --clobber
+          else
+            gh release create latest drinkwater.apk --title "喝水提醒 最新版" --notes "自动构建的 APK"
+          fi
