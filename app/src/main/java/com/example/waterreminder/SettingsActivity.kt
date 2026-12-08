@@ -2,8 +2,6 @@ package com.example.waterreminder
 
 import android.Manifest
 import android.app.AlarmManager
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.TimePickerDialog
 import android.content.Context
@@ -19,7 +17,6 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.google.android.material.materialswitch.MaterialSwitch
 import java.util.Locale
@@ -176,28 +173,7 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun sendTestNotification() {
-        val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        val channelId = "water_reminder_channel"
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                channelId,
-                "喝水提醒",
-                NotificationManager.IMPORTANCE_HIGH
-            ).apply {
-                enableVibration(true)
-                vibrationPattern = longArrayOf(0, 300, 150, 300)
-            }
-            nm.createNotificationChannel(channel)
-        }
-        val notification = NotificationCompat.Builder(this, channelId)
-            .setSmallIcon(R.drawable.ic_water_drop)
-            .setContentTitle("该喝水啦（测试）")
-            .setContentText("看到这条消息并震动，说明手表联动已打通")
-            .setPriority(NotificationCompat.PRIORITY_HIGH)
-            .setDefaults(NotificationCompat.DEFAULT_ALL)
-            .setAutoCancel(true)
-            .build()
-        nm.notify(9999, notification)
+        NotificationHelper.showWaterNotification(this, isTest = true)
         Toast.makeText(this, "已发送测试通知", Toast.LENGTH_SHORT).show()
     }
 

@@ -137,7 +137,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="打开你手表对应的手机伴侣 App，在“消息通知”列表里勾选开启“喝水提醒”；若希望亮屏时手表也震动，可关闭“使用手机时静默通知”。"
+            android:text="在手机上打开手表品牌对应的“运动健康APP”，在“消息通知”列表里勾选开启“喝水提醒”；若希望亮屏时手表也震动，可关闭“使用手机时静默通知”。"
             android:textSize="12sp"
             android:textColor="@color/text_secondary"
             android:lineSpacingExtra="2dp"
