@@ -1,12 +1,15 @@
 package com.example.waterreminder
 
+import android.app.Dialog
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.view.View
-import android.widget.ImageButton
+import android.view.ViewGroup
+import android.view.Window
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import java.text.SimpleDateFormat
@@ -37,7 +40,7 @@ class MainActivity : AppCompatActivity() {
         tvWeekendBadge = findViewById(R.id.tvWeekendBadge)
         tvHolidayBadge = findViewById(R.id.tvHolidayBadge)
 
-        findViewById<ImageButton>(R.id.btnTopGuide).setOnClickListener {
+        findViewById<TextView>(R.id.btnTopGuide).setOnClickListener {
             showSetupGuideDialog()
         }
 
@@ -46,8 +49,6 @@ class MainActivity : AppCompatActivity() {
         }
         findViewById<LinearLayout>(R.id.btnEnterSettings).setOnClickListener(openSettingsListener)
         tvStatusBadge.setOnClickListener(openSettingsListener)
-        findViewById<LinearLayout>(R.id.rowWeekend).setOnClickListener(openSettingsListener)
-        findViewById<LinearLayout>(R.id.rowHoliday).setOnClickListener(openSettingsListener)
     }
 
     override fun onResume() {
@@ -56,21 +57,18 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showSetupGuideDialog() {
-        val message = "为确保熄屏后手表能准时震动提醒，请确认完成以下 4 项手机设置：\n\n" +
-            "1. 授权弹窗与定时权限\n" +
-            "在“进入设置 -> 保存并开启提醒”时，允许通知权限和“闹钟和提醒”权限。\n\n" +
-            "2. 开启通知与横幅\n" +
-            "手机设置 -> 通知管理 -> 喝水提醒：打开允许通知、锁屏通知和横幅通知，关闭静默通知。\n\n" +
-            "3. 允许后台保活（防划掉后失灵）\n" +
-            "手机设置 -> 应用启动管理：将“喝水提醒”和“华为运动健康”均设为允许自启动与允许后台活动，并关闭“管理闲置应用”。\n\n" +
-            "4. 连接手表同步震动\n" +
-            "打开“华为运动健康” -> 设备 -> WATCH GT 6 Pro -> 消息通知：开启总开关并勾选“喝水提醒”；若希望亮屏时手表也震动，请关闭“使用手机时静默通知”。"
-
-        AlertDialog.Builder(this)
-            .setTitle("权限与手表联动使用说明")
-            .setMessage(message)
-            .setPositiveButton("我知道了", null)
-            .show()
+        val dialog = Dialog(this)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setContentView(R.layout.dialog_guide)
+        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        dialog.window?.setLayout(
+            (resources.displayMetrics.widthPixels * 0.90).toInt(),
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+        dialog.findViewById<TextView>(R.id.btnCloseGuide).setOnClickListener {
+            dialog.dismiss()
+        }
+        dialog.show()
     }
 
     private fun refreshDashboard() {

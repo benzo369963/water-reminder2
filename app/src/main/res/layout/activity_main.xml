@@ -14,7 +14,7 @@
         android:paddingTop="14dp"
         android:paddingBottom="28dp">
 
-        <!-- 顶部标题 + 右上角使用说明按钮 -->
+        <!-- 顶部标题 + 右上角“使用说明”长方形标签 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -59,14 +59,18 @@
                     android:layout_marginTop="4dp" />
             </LinearLayout>
 
-            <ImageButton
+            <TextView
                 android:id="@+id/btnTopGuide"
-                android:layout_width="42dp"
-                android:layout_height="42dp"
-                android:background="@drawable/bg_circle_glass"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="使用说明"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary"
+                android:background="@drawable/bg_guide_tag"
                 android:elevation="3dp"
-                android:src="@drawable/ic_guide"
-                android:contentDescription="使用说明" />
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="7dp" />
         </LinearLayout>
 
         <!-- 顶部三项特性标签栏 -->
@@ -314,7 +318,6 @@
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
 
-                <!-- 起床 -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -351,7 +354,6 @@
                     android:layout_height="44dp"
                     android:background="@color/divider_soft" />
 
-                <!-- 睡觉 -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -388,7 +390,6 @@
                     android:layout_height="44dp"
                     android:background="@color/divider_soft" />
 
-                <!-- 午休 -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -422,7 +423,7 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- 第三张卡片：日期过滤规则 -->
+        <!-- 第三张卡片：日期过滤规则（纯展示，不可点击，无向右箭头） -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -473,13 +474,6 @@
                     android:paddingVertical="3dp"
                     android:background="@drawable/bg_badge_green_soft"
                     android:textColor="@color/badge_green_text" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="  >"
-                    android:textSize="14sp"
-                    android:textColor="@color/text_secondary" />
             </LinearLayout>
 
             <View
@@ -520,17 +514,10 @@
                     android:paddingVertical="3dp"
                     android:background="@drawable/bg_badge_green_soft"
                     android:textColor="@color/badge_green_text" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="  >"
-                    android:textSize="14sp"
-                    android:textColor="@color/text_secondary" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- 底部进入设置主按钮（无底栏） -->
+        <!-- 底部进入设置主按钮 -->
         <LinearLayout
             android:id="@+id/btnEnterSettings"
             android:layout_width="match_parent"
